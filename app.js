@@ -71,10 +71,17 @@ function bindEvents() {
 async function loadConfig() {
   let config = { ...FALLBACK_CONFIG };
 
+  // try {
   try {
-    const response = await fetch('./config.json', { cache: 'no-store' });
+    // const response = await fetch('./config.json', { cache: 'no-store' });
+    const response = await fetch('https://api.jsonbin.io/v3/b/6a2f0036f5f4af5e29f16a2c', { cache: 'no-store' });
     if (!response.ok) throw new Error('Config tidak bisa dibaca');
-    config = { ...config, ...(await response.json()) };
+    const data = await response.json();
+    // JSONBin versi 3 membungkus data asli di dalam objek "record"
+    const fetchedConfig = data.record ? data.record : data;
+
+    config = { ...config, ...fetchedConfig };
+    // config = { ...config, ...(await response.json()) };
   } catch (error) {
     config = { ...config };
   }
@@ -162,7 +169,7 @@ async function copyTarget() {
   function showCopySuccess() {
     els.copyBtn.innerHTML = `${icons.success} <span class="btn-text">Tersalin!</span>`;
     els.copyBtn.classList.add('success-state');
-    
+
     setTimeout(() => {
       els.copyBtn.innerHTML = btnHtml;
       els.copyBtn.classList.remove('success-state');
@@ -176,7 +183,7 @@ async function checkStatus() {
 
   state.isChecking = true;
   setStatus('warn', 'Mengecek...');
-  
+
   const btnHtml = els.checkBtn.innerHTML;
   els.checkBtn.disabled = true;
   els.checkBtn.innerHTML = `${icons.loader} <span class="btn-text">Mengecek...</span>`;
@@ -252,7 +259,7 @@ function cancelRedirect() {
 
 function startPeriodicCheck() {
   if (state.checkTimer) clearInterval(state.checkTimer);
-  
+
   const interval = Number(state.config.checkInterval) || FALLBACK_CONFIG.checkInterval;
   if (interval <= 0) return;
 
@@ -291,7 +298,7 @@ function resetTemporaryTarget() {
 
 function setStatus(type, text) {
   els.statusBadge.className = `badge ${type}`;
-  if(els.badgeText) {
+  if (els.badgeText) {
     els.badgeText.textContent = text;
   }
 }
