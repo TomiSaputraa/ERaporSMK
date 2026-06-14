@@ -1,0 +1,9 @@
+{
+  "appName": "Erapor Access",
+  "schoolName": "SMK Dharma Bhakti 1 Jambi",
+  "description": "Akses Erapor melalui link stabil.",
+  "targetUrl": "https://95d8-119-235-212-58.ngrok-free.app",
+  "autoRedirect": false,
+  "autoRedirectDelay": 5,
+  "checkInterval": 60000
+}
